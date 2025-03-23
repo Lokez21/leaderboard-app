@@ -45,3 +45,5 @@ postgres_data/
 
 # Docker Compose override
 docker-compose.override.yml
+
+workspace.xml
