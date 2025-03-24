@@ -1,0 +1,30 @@
+{% extends "leaderboard_app/base.html" %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4">
+  <i class="fas fa-trophy text-warning"></i> Leaderboard 2025
+</h1>
+<p>
+    <i class="fas fa-chart-line"></i> Here are the top 30 participants by total score for this year.
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th><i class="fa-solid fa-award"></i> Rank</th>
+            <th><i class="fa-solid fa-user"></i> Name</th>
+            <th><i class="fa-solid fa-star"></i> Total Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in leaderboard %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.total_score }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
