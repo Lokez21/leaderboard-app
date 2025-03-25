@@ -14,4 +14,4 @@ class Submission(models.Model):
     score = models.IntegerField(blank=True, null=True)
 
     def __str__(self):
-        return f"'{self.competition_name}' - by ({self.score})"
+        return f"'{self.competition_name}' - by ({self.participant.fullname})"
