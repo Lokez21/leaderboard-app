@@ -7,7 +7,7 @@
   <i class="fas fa-trophy text-warning"></i> Leaderboard 2025
 </h1>
 <p>
-    <i class="fas fa-chart-line"></i> Here are the top 30 participants by total score for this year.
+    <i class="fas fa-chart-line"></i> Here are the participant's ranking by total score for this year.
 </p>
 <table class="table table-striped">
     <thead>
@@ -18,13 +18,24 @@
         </tr>
     </thead>
     <tbody>
-        {% for user in leaderboard %}
+        {% for participant in leaderboard %}
         <tr>
-            <td>{{ forloop.counter }}</td>
-            <td>{{ user.name }}</td>
-            <td>{{ user.total_score }}</td>
+            <td>
+                {{ participant.rank }}
+                {% if participant.rank == 1 %}
+                <i class="fas fa-medal text-warning"></i>
+                {% elif participant.rank == 2 %}
+                <i class="fas fa-medal" style="color: silver;"></i>
+                {% elif participant.rank == 3 %}
+                <i class="fas fa-medal" style="color: #cd7f32;"></i>  <!-- for bronze -->
+                {% endif %}
+            </td>
+            <td>{{ participant.fullname }}</td>
+            <td>{{ participant.total_score }}</td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
+
+{% include "leaderboard_app/pagination.html" %}
 {% endblock %}

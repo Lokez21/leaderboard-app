@@ -1,8 +1,42 @@
-from django.shortcuts import render
+from django.views.generic.list import ListView
 
-def leaderboard_view(request):
-    leaderboard = [
-        {"name": "Karl Bradley", "total_score": 1653},
-        {"name": "Alice Smith", "total_score": 1432},
-    ]
-    return render(request, "leaderboard_app/leaderboard.html", {"leaderboard": leaderboard})
+from .models import Participant
+
+class LeaderboardListView(ListView):
+    model = Participant
+    paginate_by = 50
+    template_name = 'leaderboard_app/leaderboard.html'
+    context_object_name = 'leaderboard'
+
+    def get_queryset(self):
+        participants = Participant.objects.prefetch_related('submissions').all()
+
+        # Filter users with at least 3 submissions
+        participants = [participant for participant in participants if participant.submissions.count() >= 3]
+
+        # Get only top 24 submissions for each users if exists
+        for participant in participants:
+            top_24 = participant.submissions.order_by('-score')[:24]
+            participant.total_score = sum(sub.score for sub in top_24 if sub.score is not None)
+
+        # Sort by total_score descending
+        participants.sort(key=lambda p: p.total_score, reverse=True)
+
+        # Assign ranks logic based on the scores
+        previous_score = None
+        rank_counter = 0
+
+        for participant in participants:
+            if participant.total_score == previous_score:
+                rank_counter = rank_counter
+            else:
+                rank_counter = rank_counter + 1
+            previous_score = participant.total_score
+
+            participant.rank = rank_counter
+
+        return participants
+
+
+class ParticipantDetailView1(ListView):
+    pass
