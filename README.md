@@ -10,7 +10,7 @@ Built with Bootstrap 5, Django on Windows❤️.
 - Ranks users by the sum of their best 24 submissions
 - Ignores users with fewer than 3 submissions
 - Ranking system (with medals!)
-- One-time JSON importer function
+- JSON importer function to populate the database
 - Paginated leaderboard (50 per page)
 - Click participant name to see all submissions
 - Responsive web app
@@ -29,26 +29,41 @@ Built with Bootstrap 5, Django on Windows❤️.
 
 ---
 # App Installation (via Docker)
+
+Clone the project and navigate inside the project root
 ```bash
 git clone https://github.com/lokez21/leaderboard-app.git
 cd leaderboard_app
+```
+
+Create the .env file using the contents from .env-template file inside the project root, 
+```bash 
+cp .env-template .env
+```
+
+Build the app in docker
+```bash
 docker compose build
 docker compose up -d
 docker compose ps
 ```
 Please make sure the 3 containers are running - `web`, `postgres_db` and `pgadmin`. 
 
-You can load/export the db.json file into your database using the below command:
+App will be available at http://localhost:8000/
+Pgadmin web interface at: http://localhost:5050/
+Credentials for pgadmin are in .env file.
+
+## Populating the database
+### Option 1
+For convenience jsondump file is already included in this repo at `leaderboard_app/db.json`. Import this file 
+to populate the database.
+
 ```bash
 docker compose exec web python manage.py loaddata db.json
 ```
 
-App will be available at http://localhost:8000/
-
-For convenience jsondump file is already included in this repo at `leaderboard_app/db.json`. Import this file 
-to populate the database.
-
-`Alternatively`, if you wish to use/test the import function, here is the command for that
+### Option 2
+`Alternatively`, if you wish to use/test the import database function in python, here are the commands:
 
 ```bash
 docker compose exec web python manage.py shell
@@ -56,6 +71,7 @@ docker compose exec web python manage.py shell
 >>> import_participant_data()
 ```
 ---
+
 ## End points
 Leaderboard view - http://localhost:8000/ 
 
