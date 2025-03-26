@@ -1,3 +1,4 @@
+from django.views.generic import DetailView
 from django.views.generic.list import ListView
 
 from .models import Participant
@@ -38,5 +39,13 @@ class LeaderboardListView(ListView):
         return participants
 
 
-class ParticipantDetailView1(ListView):
-    pass
+class ParticipantDetailView(DetailView):
+    model = Participant
+    template_name = 'leaderboard_app/participant_detail.html'
+    context_object_name = 'participant'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['submissions'] = self.object.submissions.order_by('-submitted_on')
+        context['submission_count'] = self.object.submissions.count()
+        return context

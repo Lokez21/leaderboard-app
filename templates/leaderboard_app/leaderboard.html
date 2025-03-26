@@ -9,6 +9,11 @@
 <p>
     <i class="fas fa-chart-line"></i> Here are the participant's ranking by total score for this year.
 </p>
+
+<p class="text-muted float-end">
+    Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} ranked participants
+</p>
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -30,7 +35,7 @@
                 <i class="fas fa-medal" style="color: #cd7f32;"></i>  <!-- for bronze -->
                 {% endif %}
             </td>
-            <td>{{ participant.fullname }}</td>
+            <td><a href="{% url 'participant_detail' participant.pk %}">{{ participant.fullname }}</a></td>
             <td>{{ participant.total_score }}</td>
         </tr>
         {% endfor %}
