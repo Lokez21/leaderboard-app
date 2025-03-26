@@ -1,0 +1,42 @@
+{% extends "leaderboard_app/base.html" %}
+
+{% block title %}{{ participant.fullname }}{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ participant.fullname }}'s Submissions</h2>
+
+<a href="{% url 'leaderboard-home' %}" class="btn btn-secondary mt-3">
+  ← Back to Leaderboard
+</a> <br>
+
+<p class="text-muted float-end">
+  {{ participant.fullname }} has {{ submission_count }} {{ submission_count|pluralize:"submission,submissions" }}
+</p>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th><i class="fa-solid fa-folder-plus"></i> Submission</th>
+      <th><i class="fa-solid fa-star"></i> Score</th>
+      <th><i class="fa-solid fa-calendar-days"></i> Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for sub in submissions %}
+    <tr>
+      <td>{{ sub.competition_name }}</td>
+      <td>{{ sub.score }}</td>
+      <td>{{ sub.submitted_on }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3">No submissions available.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{% url 'leaderboard-home' %}" class="btn btn-secondary mt-3">
+  ← Back to Leaderboard
+</a>
+{% endblock %}
