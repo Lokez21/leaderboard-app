@@ -36,7 +36,7 @@ git clone https://github.com/lokez21/leaderboard-app.git
 cd leaderboard_app
 ```
 
-Create the .env file using the contents from .env-template file inside the project root, 
+Create the .env file using the contents from .env-template file inside the project root. To Note: Since the project is private I have left the passwords as it is in there. 
 ```bash 
 cp .env-template .env
 ```
