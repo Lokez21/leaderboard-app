@@ -16,11 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from .views import LeaderboardListView, ParticipantDetailView
+from .views import LeaderboardListView, ParticipantDetailView, ParticipantSearchView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', LeaderboardListView.as_view(), name='leaderboard-home'),
     path('participant/<int:pk>/', ParticipantDetailView.as_view(), name='participant_detail'),
+    path('search/', ParticipantSearchView.as_view(), name='participant-search'),
 
 ]

@@ -47,29 +47,28 @@ docker compose build
 docker compose up -d
 docker compose ps
 ```
-Please make sure the 3 containers are running - `web`, `postgres_db` and `pgadmin`. 
+It creates 3 containers - `web`, `postgres_db` and `pgadmin`. 
 
-App will be available at http://localhost:8000/
-Pgadmin web interface at: http://localhost:5050/
-Credentials for pgadmin are in .env file.
-
-## Populating the database
-### Option 1
-For convenience jsondump file is already included in this repo at `leaderboard_app/db.json`. Import this file 
-to populate the database.
+## Create database schema
+### Apply migrations
 
 ```bash
-docker compose exec web python manage.py loaddata db.json
+docker compose exec web python manage.py migrate
 ```
 
-### Option 2
-`Alternatively`, if you wish to use/test the import database function in python, here are the commands:
+## Populating the database
+
+Import the database using python function, here are the commands:
 
 ```bash
 docker compose exec web python manage.py shell
 >>> from leaderboard_app.services import import_participant_data
 >>> import_participant_data()
 ```
+
+App will be available at http://localhost:8000/
+Pgadmin web interface at: http://localhost:5050/, we need to setup our database there. 
+Credentials for pgadmin are in .env file.
 ---
 
 ## End points

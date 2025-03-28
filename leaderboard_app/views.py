@@ -1,7 +1,9 @@
 from django.views.generic import DetailView
 from django.views.generic.list import ListView
+from django_filters.views import FilterView
 
 from .models import Participant
+from .filters import ParticipantFilter
 
 class LeaderboardListView(ListView):
     model = Participant
@@ -49,3 +51,11 @@ class ParticipantDetailView(DetailView):
         context['submissions'] = self.object.submissions.order_by('-submitted_on')
         context['submission_count'] = self.object.submissions.count()
         return context
+
+
+class ParticipantSearchView(FilterView):
+    model = Participant
+    filterset_class = ParticipantFilter
+    template_name = 'leaderboard_app/participant_search.html'
+    context_object_name = 'participants'
+    paginate_by = 10
