@@ -65,10 +65,10 @@ docker compose exec web python manage.py shell
 >>> from leaderboard_app.services import import_participant_data
 >>> import_participant_data()
 ```
-
-App will be available at http://localhost:8000/
-Pgadmin web interface at: http://localhost:5050/, we need to setup our database there. 
+App is be available at http://localhost:8000/
+Pgadmin web interface at: http://localhost:5050/, database needs to be setup there. 
 Credentials for pgadmin are in .env file.
+
 ---
 
 ## End points
