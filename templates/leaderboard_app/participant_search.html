@@ -1,0 +1,37 @@
+{% extends "leaderboard_app/base.html" %}
+
+{% block title %}Search Participants{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4">Search Participants</h1>
+    <form method="get" class="d-flex align-items-center gap-2 mb-4">
+        <label for="id_fullname" class="form-label mb-0 me-2 text-nowrap">Full Name:</label>
+        <input
+            type="text"
+            name="fullname"
+            id="id_fullname"
+            class="form-control"
+            value="{{ request.GET.fullname }}"
+            placeholder="Search by full name..."
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if request.GET.fullname %}
+    {% if participants %}
+        <ul class="list-group mb-4">
+            {% for participant in participants %}
+                <li class="list-group-item">
+                    <a href="{% url 'participant_detail' participant.pk %}">
+                        {{ participant.fullname }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+        <div class="alert alert-warning">No participants found.</div>
+    {% endif %}
+{% endif %}
+
+{% endblock %}
