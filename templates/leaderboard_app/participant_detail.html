@@ -3,7 +3,7 @@
 {% block title %}{{ participant.fullname }}{% endblock %}
 
 {% block content %}
-<h2 class="mb-4">{{ participant.fullname }}'s Submissions</h2>
+<h2 class="mb-4"><i class="fa-solid fa-user"></i> {{ participant.fullname }}'s Submissions</h2>
 
 <a href="{% url 'leaderboard-home' %}" class="btn btn-secondary mt-3">
   ← Back to Leaderboard
@@ -35,8 +35,4 @@
     {% endfor %}
   </tbody>
 </table>
-
-<a href="{% url 'leaderboard-home' %}" class="btn btn-secondary mt-3">
-  ← Back to Leaderboard
-</a>
 {% endblock %}

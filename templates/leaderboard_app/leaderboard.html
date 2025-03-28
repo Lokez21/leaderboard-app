@@ -10,6 +10,11 @@
     <i class="fas fa-chart-line"></i> Here are the participant's ranking by total score for this year.
 </p>
 
+<a href="{% url 'participant-search' %}">
+  <i class="fa-solid fa-magnifying-glass"></i> Search Participants by name
+</a>
+<br><br>
+
 <p class="text-muted float-end">
     Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} ranked participants
 </p>

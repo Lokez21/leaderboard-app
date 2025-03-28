@@ -3,7 +3,12 @@
 {% block title %}Search Participants{% endblock %}
 
 {% block content %}
-<h1 class="text-center mb-4">Search Participants</h1>
+    <h1 class="text-center mb-4"><i class="fa-solid fa-magnifying-glass"></i> Search Participants</h1>
+    <a href="{% url 'leaderboard-home' %}" class="btn btn-secondary mt-3">
+      ← Back to Leaderboard
+    </a>
+    <br><br>
+
     <form method="get" class="d-flex align-items-center gap-2 mb-4">
         <label for="id_fullname" class="form-label mb-0 me-2 text-nowrap">Full Name:</label>
         <input
