@@ -13,6 +13,7 @@ Built with Bootstrap 5, Django on Windows❤️.
 - JSON importer function to populate the database
 - Paginated leaderboard (50 per page)
 - Click participant name to see all submissions
+- Search Participants by their names
 - Responsive web app
 
 ---
@@ -25,10 +26,12 @@ Built with Bootstrap 5, Django on Windows❤️.
 - Font Awesome
 - Docker + Docker Compose
 - PostgreSQL DB
-- Pgadmin web interface(http://localhost:5050/)
+- Pgadmin web interface
 
 ---
 # App Installation (via Docker)
+
+*Requirement: Expects `Docker Engine` to be installed and running.*
 
 Clone the project and navigate inside the project root
 ```bash
@@ -65,27 +68,28 @@ docker compose exec web python manage.py shell
 >>> from leaderboard_app.services import import_participant_data
 >>> import_participant_data()
 ```
-App is be available at http://localhost:8000/
+App is available at http://localhost:8000/
 Pgadmin web interface at: http://localhost:5050/, database needs to be setup there. 
 Credentials for pgadmin are in .env file.
 
 ---
 
 ## End points
-Leaderboard view - http://localhost:8000/ 
+Leaderboard view - http://localhost:8000/
 
 Participant/Author detail view - http://localhost:8000/participant/96/
+
+Search Participants by names - http://localhost:8000/search/
 
 Django Admin interface (App tables incl) - http://localhost:8000/admin/
 
 ---
 
-## 🚀 Future Improvements
+## Future Improvements 🚀 
 - Upload JSON datafile via GUI or Via API
 - Export leaderboard to CSV
-- Search participants
 - Admin panel enhancements
-- Add user authentication
+- Add user authentication & authorization
 ---
 
 ## License
