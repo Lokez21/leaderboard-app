@@ -1,12 +1,15 @@
 # Leaderboard App 2025
-
 A Django-based leaderboard web app that ranks participants based on their best 24 submission scores.  
 Built with Bootstrap 5, Django on Windows❤️.
 
 ---
 
-## Features & Functionalities
+## Hosting (AWS)
+The app is currently hosted on an AWS - EC2 Debian server http://54.173.37.166:8000/
 
+---
+
+## Features & Functionalities
 - Ranks users by the sum of their best 24 submissions
 - Ignores users with fewer than 3 submissions
 - Ranking system (with medals!)
@@ -19,7 +22,6 @@ Built with Bootstrap 5, Django on Windows❤️.
 ---
 
 ## Tech Stack
-
 - Python 3.12
 - Django 5
 - Bootstrap 5
@@ -30,7 +32,6 @@ Built with Bootstrap 5, Django on Windows❤️.
 
 ---
 # App Installation (via Docker)
-
 *Requirement: Expects `Docker Engine` to be installed and running.*
 
 Clone the project and navigate inside the project root
