@@ -6,6 +6,7 @@ Built with Bootstrap 5, Django on Windows❤️.
 
 ## Hosting (AWS)
 The leaderboard app is currently hosted on an AWS - EC2 Debian server http://54.173.37.166:8000/
+
 Pgadmin - Database GUI is available at http://54.173.37.166:5050
 
 ---
