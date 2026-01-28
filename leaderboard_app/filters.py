@@ -8,7 +8,7 @@ class ParticipantFilter(django_filters.FilterSet):
         label='Full Name',
         widget=django_filters.widgets.forms.TextInput(attrs={
             'class': 'form-control',
-            'placeholder': 'Search by full name...'
+            'placeholder': 'Enter firstname or surname to begin searching...'
         })
     )
 
